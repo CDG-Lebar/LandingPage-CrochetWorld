@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crochet World - Catálogo Exclusivo</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Explore nossa coleção exclusiva de peças em crochê artesanal. Tapetes, amigurumi, roupas e muito mais. Feito à mão com amor e cores vivas." />
+    <meta name="keywords" content="crochê, artesanato, tapetes, amigurumi, roupas de crochê, crochet, artesanato manual, peças artesanais" />
+    <meta name="author" content="Crochet World" />
+    <meta name="robots" content="index, follow" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Crochet World - Catálogo Exclusivo" />
+    <meta property="og:description" content="Explore nossa coleção exclusiva de peças em crochê artesanal. Feito à mão com amor e cores vivas." />
+    <meta property="og:url" content="https://crochetworld.com.br" />
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Crochet World - Catálogo Exclusivo" />
+    <meta name="twitter:description" content="Explore nossa coleção exclusiva de peças em crochê artesanal." />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Pacifico&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/styles.css" />
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  </head>
+  <body>
+    <div class="blob-middle"></div>
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="container nav-content">
+        <a href="#" class="logo">
+          <span class="logo-icon"><i data-lucide="flower-2"></i></span>
+          Crochet World
+        </a>
+        <div class="nav-actions">
+          <button
+            id="theme-toggle"
+            class="theme-toggle"
+            aria-label="Alternar Tema"
+          >
+            <i data-lucide="moon"></i>
+          </button>
+          <a href="#catalogo" class="btn-primary">Ver Catálogo</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+      <div class="container hero-content">
+        <h1 class="fade-in">Arte em cada ponto</h1>
+        <p class="fade-in delay-1">
+          Explore nossa coleção exclusiva de peças feitas à mão com amor e cores
+          vivas.
+        </p>
+        <a href="#catalogo" class="btn-cta fade-in delay-2">Explorar Coleção</a>
+      </div>
+    </header>
+
+    <!-- Catalog Section -->
+    <section id="catalogo" class="catalog">
+      <div class="container">
+        <div class="section-header">
+          <h2>Nossas Criações</h2>
+          <div class="decoration-line"></div>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="search-container">
+          <input 
+            type="text" 
+            id="search-input" 
+            class="search-input" 
+            placeholder="Buscar por nome ou categoria..."
+            aria-label="Campo de busca"
+          />
+          <i data-lucide="search" class="search-icon"></i>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters" role="tablist" aria-label="Filtros de categoria">
+          <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">Todos</button>
+          <button class="filter-btn" data-filter="tapetes" role="tab" aria-selected="false">Tapetes</button>
+          <button class="filter-btn" data-filter="modelos" role="tab" aria-selected="false">
+            Modelos Diversos
+          </button>
+        </div>
+        
+        <!-- Empty State -->
+        <div id="empty-state" class="empty-state" style="display: none;">
+          <i data-lucide="search-x"></i>
+          <p>Nenhum resultado encontrado.</p>
+          <button class="btn-primary" onclick="clearSearch()">Limpar busca</button>
+        </div>
+
+        <div class="grid-container" id="grid-container">
+          <!-- Javascript will populate this -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container footer-content">
+        <div class="footer-logo">
+          <h3>Crochet World</h3>
+          <p>Transformando fios em arte.</p>
+        </div>
+        <div class="social-links">
+          <a href="https://www.instagram.com/crochetaria_world/" target="_blank" rel="noopener noreferrer" aria-label="Visite nosso Instagram"><i data-lucide="instagram"></i></a>
+          <a href="https://wa.me/5513996789027?text=Olá,%20gostaria%20de%20fazer%20um%20orçamento%20contigo." target="_blank" rel="noopener noreferrer" aria-label="Entre em contato via WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Crochet World. Todos os direitos reservados.</p>
+      </div>
+    </footer>
+
+    <!-- Image Modal -->
+    <div id="imageModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalCaption">
+      <span class="close-modal" aria-label="Fechar modal">&times;</span>
+      <button class="modal-nav modal-prev" aria-label="Imagem anterior">
+        <i data-lucide="chevron-left"></i>
+      </button>
+      <button class="modal-nav modal-next" aria-label="Próxima imagem">
+        <i data-lucide="chevron-right"></i>
+      </button>
+      <img class="modal-content" id="modalImage" alt="" />
+      <video class="modal-video" style="display: none;" controls></video>
+      <div id="caption"></div>
+    </div>
+    
+    <!-- Loading Skeleton -->
+    <div id="loading-skeleton" class="loading-skeleton" style="display: none;">
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+    </div>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
